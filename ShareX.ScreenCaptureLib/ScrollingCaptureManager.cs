@@ -214,10 +214,11 @@ namespace ShareX.ScreenCaptureLib
 
         public async Task<bool> SelectWindowAsync()
         {
-            // Window detection must stay on to select a window to scroll, so only the active monitor setting is taken from the user's region capture options.
+            // Keep window detection enabled even when it is disabled for regular region capture.
             RegionCaptureOptions selectionOptions = new RegionCaptureOptions()
             {
-                ActiveMonitorMode = regionCaptureOptions != null && regionCaptureOptions.ActiveMonitorMode
+                ActiveMonitorMode = regionCaptureOptions != null && regionCaptureOptions.ActiveMonitorMode,
+                UseSquareMagnifier = regionCaptureOptions != null && regionCaptureOptions.UseSquareMagnifier
             };
 
             var selection = await RegionCaptureTasks.GetRectangleRegionAsync(selectionOptions);
